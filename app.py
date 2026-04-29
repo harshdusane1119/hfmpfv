@@ -17,9 +17,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 app = flask.Flask(__name__, template_folder="templates")
-SUPABASE_URL = "https://nexxvkwaxmtsgjhxpwrl.supabase.co"
-SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5leHh2a3dheG10c2dqaHhwd3JsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0NTUyMTMsImV4cCI6MjA5MzAzMTIxM30.MP9gxndxMOP7fUSKbTT_Vj_M1qVpqdRXzBLJxDbVqJo"
-
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 HEADERS = {
     "apikey": SUPABASE_KEY,
     "Authorization": f"Bearer {SUPABASE_KEY}",
@@ -354,5 +353,5 @@ def test_db():
         return flask.jsonify({"error": str(e)})
 
 if __name__ == "__main__":
-    port = int(os.getenv("PORT", 5001))
-    app.run(host="0.0.0.0", port=port, debug=True)
+    port = int(os.getenv("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
